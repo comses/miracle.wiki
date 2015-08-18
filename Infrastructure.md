@@ -20,3 +20,13 @@ Building source RPMs is laborious. Docker install recommended.
 - `sudo yum install docker-io docker-io-logrotate docker-io-vim`
 - `sudo service start docker`
 - `sudo docker run -p 8004:8004 opencpu/base`
+
+Currently on RHEL 6 this generates a broken server that only responds with
+```
+Failed to set rlimit. ENOSYS
+
+In call:
+rlimit_wrapper("rlimit_as", hardlim, softlim, pid, verbose)
+```
+
+See http://stackoverflow.com/questions/26317626/opencpu-failed-to-set-rlimit-enosys for a similar problem but for Ubuntu (appears that disabling AppArmor fixed it). Could be SELinux or other virtualization issue. 
