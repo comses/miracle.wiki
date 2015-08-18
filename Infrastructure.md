@@ -10,5 +10,13 @@ For some reason, netcdf libraries are missing (yum fails to resolve it) even tho
 - `yum install gdal` should now work
 
 ### [opencpu](https://github.com/jeroenooms/opencpu-server#readme)
+
+Building source RPMs is laborious. Docker install recommended.
 - manual RPM install: [netpbm](http://rpmfind.net//linux/RPM/centos/6.7/x86_64/Packages/netpbm-10.47.05-11.el6.x86_64.html) and [netpbm-progs](http://rpmfind.net//linux/RPM/centos/6.7/x86_64/Packages/netpbm-progs-10.47.05-11.el6.x86_64.html) 
 - follow steps in [opencpu buildscript](https://github.com/jeroenooms/opencpu-server/blob/master/rpm/buildscript.sh) to build a RPM from source
+
+### opencpu docker install
+
+- `sudo yum install docker-io docker-io-logrotate docker-io-vim`
+- `sudo service start docker`
+- `sudo docker run -p 8004:8004 opencpu/base`
