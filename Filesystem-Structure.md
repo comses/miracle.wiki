@@ -1,5 +1,7 @@
-Filesystem Structure
+Filesystem organization
 ==================
+
+For submitted zipfiles and archival information packages.
 
 Client Side Zipfile structure
 -------------------------------------
