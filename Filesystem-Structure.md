@@ -98,3 +98,11 @@ luxe
             ├── script1.R
             └── script2.R
 ```
+
+### Mounting points
+
+* DeployR container
+    - `{MIRACLE_DATA_DIRECTORY}/data` ==> `/home/deployr/deployr/7.4.1/deployr/external/data/public/data`
+* Radiant/Shiny containers
+    - `{MIRACLE_DATA_DIRECTORY}/data` ==> `/srv/shiny-server/data`
+    - `{MIRACLE_DATA_DIRECTORY}/apps` ==> `/srv/shiny-server/apps`
