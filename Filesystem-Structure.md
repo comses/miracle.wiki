@@ -1,108 +1,52 @@
-Filesystem organization
-==================
+## Filesystem organization
 
-For submitted zipfiles and archival information packages.
+### Client side
 
-Client Side Zipfile structure
--------------------------------------
-
-An analysis can have the following special folders
-
-- apps
-- data
-- docs
-- output
-- src
-
-### `apps`
-
-The `apps` folder contains interactive applications for the `Analysis`. These applications are commonly Shiny or RMarkDown.
-
-### `data`
-
-The `data` folder contains the all the input data pertaining to the `Analysis`.
-
-### `docs`
-
-The `docs` folder contains all documentation for the `Analysis`.
-
-### `output`
-
-The `output` folder contains all outputs from running a script or application. This folder is the folder that can contain files that change.
-
-### `src`
-
-General code for the `Analysis` goes here. That includes libraries. Application and source for the `Analysis` must be self contained entities (an application cannot use code from the `src` folder for now).
-
-Analysis Structure: Server Side
------------------------------------------
-
-When an analysis is uploaded, it is broken up into its constituent folders.
-
-### Example: The LUXE Analysis
-
-Suppose the LUXE analysis has the following structure:
+A project archive, when extracted, should conform to the following structure. `TOKEN_NAME` is the project short name that user specified when creating the project on the `miracle` website. User should prepare the archive using [packrat](https://rstudio.github.io/packrat/walkthrough.html), which will automatically generate the `packrat` folder.
 
 ```
-luxe
-.
-├───data
-│   └───luxe
-│           data.csv
-│
-├───docs
-│   └───luxe
-│           readme.txt
-│
-├───apps
-│   └───luxe
-│       ├───demo_app
-│       │       server.R
-│       │       ui.R
-│       │
-│       └───rmarkdown
-│               paper.rmd
-│
-├───output
-│  └───luxe
-│       output.txt
-└── src
-    └── luxe
-        ├── script1.R
-        └── script2.R
+MIRACLE_ROOT
+├── TOKEN_NAME
+│   ├── apps
+│   │   ├── shiny_app
+│   │   │   └── ui.R
+│   │   └── rmd
+│   │       └── file.rmd
+│   ├── data
+│   ├── docs
+│   ├── output
+│   └── src
+└── packrat
+        └── init.R
 ```
 
-### Server side filesystem structure
+* `apps`: The `apps` folder contains interactive applications such as Shiny apps and RMarkdown documents. Each Shiny app should be in its own folder, while all RMarkdown documents go to the `rmd` folder. Shiny apps and RMarkdown documents should reference data using relative paths.
+* `data`: The `data` folder contains all model output data. Please refer to [[Project Archive Preparation Guidelines]] for requirements on data files.
+* `docs`: The `docs` folder contains all documentation for the project
+* `output`: The `output` folder contains all outputs from running a script or application. This folder is the folder that can contain files that change.
+* `src`: The `src` folder contains R code and libraries. Please refer to [[Project Archive Preparation Guidelines]] for instructions on how to make R scripts compatible with the `miracle` system.
+
+### Server side
 
 ```
-.
-└── miracle
+MIRACLE_ROOT
+└── luxedemo
+│   ├── apps
+│   ├── data
+│   ├── docs
+│   ├── output
+│   └── src
+└── rhea
     ├── apps
-    │   └── luxe
-    │       ├── demo_app
-    │       │   ├── server.R
-    │       │   └── ui.R
-    │       └── rmarkdown
-    │           └── paper.rmd
     ├── data
-    │   └── luxe
-    │       └── data.csv
     ├── docs
-    │   └── luxe
-    │       └── readme.txt
     ├── output
-    │   └── luxe
-    │       └── output.txt
     └── src
-        └── luxe
-            ├── script1.R
-            └── script2.R
 ```
 
 ### Mounting points
 
 * DeployR container
-    - `{MIRACLE_DATA_DIRECTORY}/data` ==> `/home/deployr/deployr/7.4.1/deployr/external/data/public/data`
+    - `{MIRACLE_ROOT}` ==> `/home/deployr/deployr/7.4.1/deployr/external/data/public`
 * Radiant/Shiny containers
-    - `{MIRACLE_DATA_DIRECTORY}/data` ==> `/srv/shiny-server/data`
-    - `{MIRACLE_DATA_DIRECTORY}/apps` ==> `/srv/shiny-server/apps`
+    - `{MIRACLE_ROOT}` ==> `/srv/shiny-server/miracle`
