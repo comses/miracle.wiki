@@ -8,18 +8,12 @@
 
 ### Required file structure
 
-### Prepare your R code
-
-You must use [Packrat](https://rstudio.github.io/packrat/walkthrough.html) to keep track of your R dependencies.
-
-### Prepare your archive
-
 An archive should have the following structure:
 
 ```
 ROOT
 ├── TOKEN_NAME
-│   ├── data
+│   ├── data
 │   └── src
 └── packrat
         └── init.R
@@ -30,3 +24,11 @@ where
 - `ROOT` is a directory with any name. 
 - `TOKEN_NAME` is a directory with a name that must match the `path` property of the `Project` Django model.
 - The `packrat` folder should contain all the dependencies used in the project.
+
+### Prepare your R code
+
+Instructions on modifying R code using `deployrUtils`
+
+### Prepare your archive
+
+You must use [Packrat](https://rstudio.github.io/packrat/walkthrough.html) to keep track of your R dependencies.
