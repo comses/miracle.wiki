@@ -44,6 +44,8 @@ MIRACLE_ROOT
     └── src
 ```
 
+The `packrat` folder will be archived to a different location.
+
 ### Mounting points
 
 * DeployR container
