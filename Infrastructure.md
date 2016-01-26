@@ -3,6 +3,17 @@
 ### set up postgres <-> docker container linkages
 http://stackoverflow.com/questions/31249112/allow-docker-container-to-connect-to-a-local-host-postgres-database
 
+### Connect to host port from docker container
+
+1. Find ip address of `docker0` interface on the host. Use `ifconfig` or `sudo ip addr show docker0`. It is normally `172.17.0.1` or `172.17.42.1` or similar
+2. Edit `postgresql.conf` file, and change `listen_addresses` to `172.17.0.1,localhost`
+3. Edit `pg_hba.conf` file, and add a line to IPv4 location connections
+```
+host all all 172.17.0.1/16 md5
+```
+4. Restart database
+5. Edit `radiant` container file `base/tools/data/manage_ui.R` line 457, change host to the `docker0` address, and user/pass/port as required
+6. Poke a hole in the firewall, something like `iptables -I INPUT -p tcp -s 172.17.0.0/16 -d 172.17.42.1 --dport 5432 -j ACCEPT`
 ### GDAL
 
 Needed for geodjango: imports from `django.contrib.gis.gdal` fail otherwise, preventing startup.
