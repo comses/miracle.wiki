@@ -10,6 +10,11 @@ Link miracle project root `/miracle/projects` to `/miracle/projects` (symlinked 
 
 Set server context to https://deployr.comses.net/deployr
 
+### Celery
+Celery needs to be run as the nginx user currently because the nginx upload process stores the uploaded file, owned by nginx. The entire permissions and user scheme here needs to be revisited, clarified, and cleaned up.
+
+This also means that uploaded files need to be manually converted to be owned by the "miracle" user. Or we can have nginx be uid 1000 to match the Docker containers.
+
 
 ### set up postgres <-> docker container linkages
 http://stackoverflow.com/questions/31249112/allow-docker-container-to-connect-to-a-local-host-postgres-database
