@@ -1,5 +1,16 @@
 ## RHEL 6 installs
 
+### Radiant
+
+Link miracle project root `/miracle/projects` to `/srv/shiny-server/miracle`
+
+### DeployR
+
+Link miracle project root `/miracle/projects` to `/miracle/projects` (symlinked to `/home/deployr/deployr/7.4.1/deployr/external/data/public` by the Dockerfile)
+
+Set server context to https://deployr.comses.net/deployr
+
+
 ### set up postgres <-> docker container linkages
 http://stackoverflow.com/questions/31249112/allow-docker-container-to-connect-to-a-local-host-postgres-database
 
