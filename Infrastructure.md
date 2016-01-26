@@ -1,4 +1,8 @@
 ## RHEL 6 installs
+
+### set up postgres <-> docker container linkages
+http://stackoverflow.com/questions/31249112/allow-docker-container-to-connect-to-a-local-host-postgres-database
+
 ### GDAL
 
 Needed for geodjango: imports from `django.contrib.gis.gdal` fail otherwise, preventing startup.
