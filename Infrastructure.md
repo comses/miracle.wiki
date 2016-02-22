@@ -1,3 +1,17 @@
+## RHEL 6 Docker-based install
+
+NOTE: automate this after all the steps have been made explicit (alternative to docker-compose)
+
+Dependencies: Python 2.7, Docker
+
+AFAICT, we can't use docker-compose on RHEL6 yet, have to wait until we upgrade to RHEL7.
+
+In `docker` directory, run the following, in order:
+
+# `docker build -t miracle/min -f min.Dockerfile .`
+# `docker build -t miracle/base -f base.Dockerfile .`
+# `docker build -t miracle/r -f r.Dockerfile .`
+
 ## RHEL 6 installs
 
 ### Radiant
