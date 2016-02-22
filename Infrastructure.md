@@ -6,11 +6,23 @@ Dependencies: Python 2.7, Docker
 
 AFAICT, we can't use docker-compose on RHEL6 yet, have to wait until we upgrade to RHEL7.
 
-In `docker` directory, run the following, in order:
+### Build docker images 
 
-# `docker build -t miracle/min -f min.Dockerfile .`
-# `docker build -t miracle/base -f base.Dockerfile .`
-# `docker build -t miracle/r -f r.Dockerfile .`
+In the `docker` directory, build the base images first by running the following, in order:
+1. `docker build -t miracle/min -f min.Dockerfile .`
+2. `docker build -t miracle/base -f base.Dockerfile .`
+3. `docker build -t miracle/r -f r.Dockerfile .`
+
+Next, build the DeployR, Radiant, Django, and Nginx docker images:
+
+1. `cd deployr; docker build -t comses/miracle.deployr .`
+2. `cd django; docker build -t comses/miracle.django .`
+3. `cd nginx; docker build -t comses/miracle.nginx .`
+4. `cd radiant; docker build -t comses/miracle.radiant .`
+
+Build the DB docker image:
+
+1. `docker build -t comses/miracle.db db.Dockerfile` # NOTE: this only exists in docker-compose at the moment?
 
 ## RHEL 6 installs
 
