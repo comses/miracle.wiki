@@ -9,6 +9,7 @@ AFAICT, we can't use docker-compose on RHEL6 yet, have to wait until we upgrade 
 ### Build docker images 
 
 In the `docker` directory, build the base images first by running the following, in order:
+
 0. `docker pull centos:7`
 1. `docker build -t miracle/min -f min.Dockerfile .`
 2. `docker build -t miracle/base -f base.Dockerfile .`
