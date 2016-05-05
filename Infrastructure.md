@@ -1,4 +1,4 @@
-## RHEL 6 Docker-based install
+## CentOS / RHEL Docker-based install
 
 NOTE: automate this after all the steps have been made explicit (for poor man's alternative to docker-compose)
 
@@ -22,6 +22,8 @@ Next, build the DeployR, Radiant, Django, and Nginx docker images and pull a bas
 3. `cd nginx; docker build -t comses/miracle.nginx .`
 4. `cd radiant; docker build -t comses/miracle.radiant .`
 5. `docker pull sameersbn/postgresql:9.4-3`
+
+This can also be done via `docker-compose build` if [docker-compose](https://docs.docker.com/compose/install/) is available.
 
 ## RHEL 6 installs
 
