@@ -40,10 +40,12 @@ deployrUtils::deployrInput('{"name": "x", "label": "World size (x)", "render": "
 * Declare all input data location using `deployrUtils::deployrExternal`. For example:
 
 ```
-data <- read.csv(file = deployrExternal(file_path_string)) 
+data <- read.csv(file = deployrExternal(file_path_string, isPublic=TRUE)) 
 ```
 
   - file_path_string is the file path relative to the `ROOT` folder
+
+* Declare all R code used in `source` command using `deployrUtils::deployrExternal`. This is due to a limitation of DeployR
 
 ### Prepare your archive
 
