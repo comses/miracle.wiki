@@ -27,11 +27,11 @@ where
 * `MIRACLE_ROOT` is the root directory of the R project.
 * `SHORT_NAME` is the project short name that the user specified when creating a project on MIRACLE.
 * `apps` folder contains interactive applications such as Shiny apps and RMarkdown documents. Each Shiny app should be in its own folder, while all RMarkdown documents go to the `rmd` folder. Shiny apps and RMarkdown documents should reference data using relative paths.
-* `data` folder contains all model output data. See [model output data guidelines](model-output-data-guidelines) for recommendations on generating and preparing model output data.
+* `data` folder contains all model output data. See [model output data guidelines](#model-output-data-guidelines) for recommendations on generating and preparing model output data.
 * `docs` folder contains all documentation for the project.
 * `output` folder contains all output files from scripts or apps.
-* `src` folder contains R code and private R libraries not in a repository. See [scripts preparation guidelines](scripts-preparation-guidelines) for instructions on how to make R scripts compatible with MIRACLE.
-* `packrat` folder contains all R package dependencies used by the project. This folder is automatically generated when using RStudio and `packrat` to manage R dependencies. See [archive preparation guidelines](archive-preparation-guidelines) for preparation instructions.
+* `src` folder contains R code and private R libraries not in a repository. See [scripts preparation guidelines](#scripts-preparation-guidelines) for instructions on how to make R scripts compatible with MIRACLE.
+* `packrat` folder contains all R package dependencies used by the project. This folder is automatically generated when using RStudio and `packrat` to manage R dependencies. See [archive preparation guidelines](#archive-preparation-guidelines) for preparation instructions.
 
 ## Model output data guidelines
 
